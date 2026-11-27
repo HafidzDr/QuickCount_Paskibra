@@ -6,7 +6,7 @@ import {
   TeamService,
   CompetitionService,
   VotingService,
-} from '../mocks/mockServices';
+} from '../services';
 
 interface AppContextType {
   currentUser: User | null;
@@ -38,20 +38,28 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const loadAll = async () => {
     setIsLoading(true);
     try {
-      const [allTeams, allComps, allTxs, allVotes] = await Promise.all([
+      const restoredUser = currentUser || (await AuthService.fetchCurrentUser());
+      if (restoredUser && !currentUser) {
+        setCurrentUser(restoredUser);
+      }
+
+      const [allTeams, allComps] = await Promise.all([
         TeamService.listByCompetition(),
         CompetitionService.list(),
-        WalletService.getTransactions(),
-        VotingService.listVotes(),
       ]);
       setTeams(allTeams);
       setCompetitions(allComps);
-      setTransactions(allTxs);
-      setVotes(allVotes);
 
-      if (currentUser) {
-        const wal = await WalletService.getSummary(currentUser.id);
+      const activeUser = restoredUser || currentUser;
+      if (activeUser) {
+        const [wal, allTxs, allVotes] = await Promise.all([
+          WalletService.getSummary(activeUser.id),
+          WalletService.getTransactions(activeUser.id),
+          VotingService.listVotes(activeUser.id),
+        ]);
         setWallet(wal);
+        setTransactions(allTxs);
+        setVotes(allVotes);
       }
     } finally {
       setIsLoading(false);

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { AdminService } from '../../mocks/mockServices';
+import { AdminService } from '../../services';
 import { AuditLogItem } from '../../types';
 
 export const AdminReportsPage: React.FC = () => {

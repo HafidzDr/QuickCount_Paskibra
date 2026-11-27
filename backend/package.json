@@ -1,0 +1,26 @@
+{
+  "name": "quickcount-paskib-backend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3001",
+    "build": "next build",
+    "start": "next start -p 3001",
+    "start:lb": "node load-balancer.mjs",
+    "lint": "tsc --noEmit",
+    "test:qa": "tsx tests/qa-security.test.ts",
+    "test:stress": "tsx tests/stress-100-users.test.ts"
+  },
+  "dependencies": {
+    "next": "^15.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "tsx": "^4.23.15",
+    "typescript": "^5.6.3"
+  }
+}

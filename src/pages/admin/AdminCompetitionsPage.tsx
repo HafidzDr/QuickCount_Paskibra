@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useApp } from '../../app/providers';
-import { CompetitionService } from '../../mocks/mockServices';
+import { CompetitionService } from '../../services';
 import { formatNumber } from '../../utils/formatters';
 import { Plus } from 'lucide-react';
 
