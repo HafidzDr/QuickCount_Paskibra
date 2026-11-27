@@ -3,10 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev -p 3001",
+    "dev": "node ../scripts/ensure-db.mjs && next dev -p 3001",
     "build": "next build",
-    "start": "next start -p 3001",
-    "start:lb": "node load-balancer.mjs",
+    "start": "node ../scripts/ensure-db.mjs && next start -p 3001",
+    "start:lb": "node ../scripts/ensure-db.mjs && node load-balancer.mjs",
     "lint": "tsc --noEmit",
     "test:qa": "tsx tests/qa-security.test.ts",
     "test:stress": "tsx tests/stress-100-users.test.ts"

@@ -17,6 +17,7 @@ interface AppContextType {
   votes: VoteRecord[];
   isLoading: boolean;
   login: (email: string, password?: string) => Promise<User>;
+  loginWithGoogle: (credential: string) => Promise<User>;
   logout: () => Promise<void>;
   register: (name: string, email: string) => Promise<void>;
   topUp: (amount: number, fee: number, method: string) => Promise<void>;
@@ -78,6 +79,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return user;
   };
 
+  const loginWithGoogle = async (credential: string) => {
+    const user = await AuthService.loginWithGoogle(credential);
+    setCurrentUser(user);
+    const [wal, allTxs, allVotes] = await Promise.all([
+      WalletService.getSummary(user.id),
+      WalletService.getTransactions(user.id),
+      VotingService.listVotes(user.id),
+    ]);
+    setWallet(wal);
+    setTransactions(allTxs);
+    setVotes(allVotes);
+    return user;
+  };
+
   const logout = async () => {
     await AuthService.logout();
     setCurrentUser(null);
@@ -124,6 +139,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         votes,
         isLoading,
         login,
+        loginWithGoogle,
         logout,
         register,
         topUp,

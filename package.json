@@ -4,11 +4,13 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "node scripts/ensure-db.mjs && vite",
     "build": "tsc && vite build",
+    "start": "node scripts/ensure-db.mjs && vite preview",
     "preview": "vite preview",
     "lint": "tsc --noEmit",
-    "test": "node scripts/verify-logic.js"
+    "test": "node scripts/verify-logic.js",
+    "db:stop": "node scripts/ensure-db.mjs stop"
   },
   "dependencies": {
     "lucide-react": "^1.16.0",

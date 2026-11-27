@@ -44,3 +44,8 @@ desktop.ini
 agent-skills-main/
 skills-main/
 ui-ux-pro-max-skill-main/
+
+# Local PostgreSQL portable binaries & data
+pgsql/
+postgresql-*.zip
+backend/client_secret_*.json

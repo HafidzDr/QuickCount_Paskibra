@@ -57,6 +57,7 @@ export const AuthService: IAuthService & { fetchCurrentUser(): Promise<ReturnTyp
   getCurrentUser: () => MockAuth.getCurrentUser(),
   fetchCurrentUser: () => withBackend(() => ApiAuthService.fetchCurrentUser(), async () => MockAuth.getCurrentUser()),
   login: (email, password) => withBackend(() => ApiAuthService.login(email, password), () => MockAuth.login(email, password), true),
+  loginWithGoogle: (credential) => withBackend(() => ApiAuthService.loginWithGoogle(credential), () => MockAuth.loginWithGoogle(credential), true),
   logout: () => withBackend(() => ApiAuthService.logout(), () => MockAuth.logout()),
   register: (name, email) => withBackend(() => ApiAuthService.register(name, email), () => MockAuth.register(name, email), true),
 };

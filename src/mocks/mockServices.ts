@@ -55,6 +55,7 @@ export interface IVotingService {
 export interface IAuthService {
   getCurrentUser(): User | null;
   login(email: string, password?: string): Promise<User>;
+  loginWithGoogle(credential: string): Promise<User>;
   logout(): Promise<void>;
   register(name: string, email: string): Promise<User>;
 }
@@ -284,6 +285,33 @@ export const AuthService: IAuthService = {
       };
     }
 
+    return storage.currentUser;
+  },
+  async loginWithGoogle(credential) {
+    const payloadPart = credential.split('.')[1];
+    if (!payloadPart) throw new Error('Token Google tidak valid.');
+    const base64 = payloadPart.replace(/-/g, '+').replace(/_/g, '/');
+    const json = decodeURIComponent(
+      atob(base64)
+        .split('')
+        .map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
+        .join('')
+    );
+    const info = JSON.parse(json) as { email?: string; name?: string; picture?: string; sub?: string };
+    if (!info.email) throw new Error('Email akun Google tidak ditemukan.');
+
+    const email = info.email.trim().toLowerCase();
+    const isAdmin = email === INITIAL_ADMIN.email;
+    storage.currentUser = isAdmin
+      ? { ...INITIAL_ADMIN, avatarUrl: info.picture || INITIAL_ADMIN.avatarUrl }
+      : {
+          id: info.sub ? `usr-${info.sub}` : `usr-${Date.now()}`,
+          name: info.name?.trim() || email.split('@')[0],
+          email,
+          role: 'USER',
+          avatarUrl: info.picture,
+          createdAt: new Date().toISOString().slice(0, 10),
+        };
     return storage.currentUser;
   },
   async logout() {

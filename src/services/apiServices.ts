@@ -81,6 +81,14 @@ export const ApiAuthService: IAuthService & { fetchCurrentUser(): Promise<User |
     setStoredToken(data.token);
     return data.user;
   },
+  async loginWithGoogle(credential: string) {
+    const data = await apiRequest<{ user: User; token: string }>('/api/auth/google', {
+      method: 'POST',
+      body: JSON.stringify({ credential }),
+    });
+    setStoredToken(data.token);
+    return data.user;
+  },
   async logout() {
     try {
       await apiRequest('/api/auth/logout', { method: 'POST' });
